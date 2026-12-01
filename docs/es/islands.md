@@ -399,6 +399,73 @@ fn play(_canvas: &paquets::active::Dom) -> impl FnOnce() + use<> {
 
 Colócala como cualquier isla: `island("scene", "", scene)`, con un tamaño para el canvas (`.scene { width: 100%; height: 360px; display: block }` en el estilo de la página). El servidor renderiza un canvas vacío; el navegador inicia el juego, que se detiene cuando la isla se va. El juego también funciona sin navegador, en los tests: `app.update()` ejecuta un fotograma, y `RenderFrame::extract` lista lo que la cámara dibujaría. La guía de Active [3D, juegos y física](https://active-c1883a966650.herokuapp.com/es/docs/3d/) presenta sus motores por completo.
 
+## Islas de servidor: partes personales de una página en caché
+
+Una isla de servidor es una parte de la página que el navegador carga **después** de la página,
+desde su propia dirección, sin WebAssembly (las server islands de Astro, el partial prerendering
+de Next.js). La página es la misma para todos, así que un CDN o el navegador pueden guardarla; lo
+que depende del visitante — el carrito, el avatar, «conectado como» — viene de una ruta que
+devuelve un `Fragment`:
+
+```rust
+use paquets::prelude::*;
+
+app.get("/", |_| async {
+    Page::new("Tienda").body(
+        div()
+            .child(h1().text("Tienda"))
+            // Lo que se muestra mientras llega el fragmento (y si falla).
+            .child(server_island("/fragments/carrito", p().text("Carrito…"))),
+    )
+});
+
+app.get("/fragments/carrito", |req: Request| async move {
+    let total = 3; // leer la sesión, la base de datos…
+    Fragment::new(p().text(format!("{total} artículos en el carrito")))
+});
+```
+
+- La página recibe un pequeño script de carga (unos 1,4 kB, solo en las páginas con una isla de
+  servidor), y su Content-Security-Policy permite exactamente ese script.
+- Solo carga direcciones del mismo origen, con las cookies del visitante, y sustituye el hueco
+  por el HTML; los scripts de un fragmento nunca se ejecutan. Si hay un error, queda el contenido
+  de espera.
+- `server_island_with(src, espera, Hydrate::Visible)` espera a que el hueco esté en pantalla
+  (`Hydrate::Idle`, `Hydrate::Interaction` y `Hydrate::Media(..)` también funcionan).
+- Un `Fragment` no lo guarda ninguna caché por defecto (`Cache-Control: private, no-store`,
+  `Vary: Cookie`) y no se indexa solo; `Fragment::new(..).max_age(60)` deja que las cachés
+  guarden un fragmento igual para todos.
+
+## Diálogos y popovers sin código
+
+Menús, diálogos y tooltips funcionan solo con HTML, en todos los navegadores actuales (invoker
+commands y la API Popover): no hace falta ninguna isla.
+
+```rust
+div()
+    .child(button().command_for("menu", Command::TogglePopover).text("Menú"))
+    .child(nav().id("menu").popover(Popover::Auto).child(a().href("/cuenta").text("Cuenta")))
+    .child(button().command_for("confirmar", Command::ShowModal).text("Borrar"))
+    .child(
+        dialog().id("confirmar")
+            .child(p().text("¿Borrar este elemento?"))
+            .child(button().command_for("confirmar", Command::Close).text("Cancelar")),
+    )
+```
+
+El tema integrado da estilo a `dialog` y `[popover]`. Dentro de una isla, `on_command` maneja los
+comandos propios (`Command::custom("--refrescar")`).
+
+## Herramientas reactivas recientes
+
+Las islas también tienen las ideas más recientes de los frameworks JavaScript, desde Active:
+
+| | Inspirado en | |
+|---|---|---|
+| `linked(move \|\| ...)` | `linkedSignal` de Angular, Svelte 5 | un estado calculado a partir de otros que aún se puede cambiar, y que se reinicia cuando cambian sus fuentes |
+| `resource.is_pending()`, `latest()` | Solid 2.0 | el valor anterior sigue en pantalla mientras llegan los datos nuevos |
+| `optimistic(estado).run(cambio, accion)` | `useOptimistic` de React 19, Solid 2.0 | muestra al instante el resultado esperado, y lo descarta si la acción falla |
+
 ## Compilar para producción
 
 ```sh

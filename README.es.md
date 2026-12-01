@@ -55,7 +55,7 @@ configurar.
 | 🗄️ **Cualquier base de datos** | [Nuage DB](https://github.com/maxlestage/Nuage) por defecto en los proyectos nuevos; en memoria, SQLite, PostgreSQL, MySQL/MariaDB, Redis, MongoDB, elegida con `NUAGE_URL` o `DATABASE_URL`. `#[model]` te da consultas tipadas y una API REST en una línea. |
 | 🔎 **Páginas SEO** | Las páginas son HTML terminado en el servidor: título, descripción, Open Graph, Twitter, URL canónica, JSON-LD. Un tema integrado (claro y oscuro) las hace bonitas sin CSS. |
 | 📲 **Instalable (PWA)** | `app.pwa(Pwa::new("Mi app"))`: un manifiesto de aplicación web y un service worker sin conexión, para que la aplicación vaya a la pantalla de inicio y funcione sin red. |
-| 🏝️ **Islas** | Las partes interactivas son componentes Rust compilados a WebAssembly, y solo ellas: el resto de la página no envía código. |
+| 🏝️ **Islas** | Las partes interactivas son componentes Rust compilados a WebAssembly, y solo ellas: el resto de la página no envía código. Las **islas de servidor** (`server_island` + `Fragment`) mantienen la página en caché mientras sus partes personales llegan después, y diálogos y popovers no necesitan código. |
 | 🎮 **3D** | Los motores de Active: `paquets::scene` dibuja escenas con WebGL 2, `paquets::ecs` ejecuta juegos hechos de entidades, componentes y sistemas, en el canvas de una isla. Cada objeto 3D tiene masa, fuerzas, gravedad y colisiones (`paquets::physics`). |
 | ⚡ **Rápido** | Construido sobre un servidor más rápido que actix-web y axum, una cadena de seguridad de unos 6 µs y SQL generado al compilar. |
 | 📱 **Despliegue desde el móvil** | Se generan el Dockerfile, `heroku.yml`, `app.json` y las GitHub Actions: basta un toque en *Deploy to Heroku*. |

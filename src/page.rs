@@ -300,9 +300,24 @@ impl Page {
             html.insert_str(at, tags);
             scripts.push(Source::Borrowed(hash));
         }
+        // Server islands: Active's document writes their small loader (plain script, no
+        // WebAssembly) in the head when the body has one; the policy allows exactly it.
+        if html.contains(SERVER_ISLAND_OPEN) {
+            scripts.push(cached(&SERVER_ISLAND_HASH, || {
+                ContentSecurityPolicy::hashes_for_inline_scripts(&format!(
+                    "<script>{}</script>",
+                    active::server_island_script()
+                ))
+                .pop()
+                .unwrap_or_default()
+            }));
+        }
         (html, policy(&scripts, &styles, &fonts))
     }
 }
+
+/// How a server island starts in the HTML (`<active-server-island`).
+const SERVER_ISLAND_OPEN: &str = "<active-server-island";
 
 /// A source of the page's policy: a hash or an origin.
 type Source = Cow<'static, str>;
@@ -377,6 +392,7 @@ const ACTIVE_STYLE_CSS: &str = "active-island{display:contents}";
 static ACTIVE_STYLE: OnceLock<String> = OnceLock::new();
 static THEME_HASH: OnceLock<String> = OnceLock::new();
 static REGISTER_HASH: OnceLock<String> = OnceLock::new();
+static SERVER_ISLAND_HASH: OnceLock<String> = OnceLock::new();
 static LOADER: OnceLock<(String, String)> = OnceLock::new();
 
 /// The hashes of the inline styles and scripts `active` writes for an option of
@@ -442,6 +458,72 @@ fn loader() -> Option<&'static (String, String)> {
                 .unwrap_or_default();
         (tags, hash)
     }))
+}
+
+/// The HTML of a [server island](active::server_island): a part of a page that the
+/// browser loads after the page itself, from its own address (Astro's server islands,
+/// Next.js's partial prerendering). The page stays the same for everyone, so a CDN or the
+/// browser can keep it; what depends on the visitor (the cart, the account) comes here.
+///
+/// It is only the HTML of `content`: no `<html>`, no head. By default it is never kept
+/// (`Cache-Control: private, no-store`, `Vary: Cookie`) and search engines do not index it
+/// on its own; [`max_age`](Fragment::max_age) lets shared caches keep a fragment that is
+/// the same for everyone.
+///
+/// ```no_run
+/// use paquets::prelude::*;
+///
+/// let mut app = App::new();
+/// app.get("/", |_| async {
+///     Page::new("Shop").body(
+///         div()
+///             .child(h1().text("Shop"))
+///             .child(server_island("/fragments/cart", p().text("Cart…"))),
+///     )
+/// });
+/// app.get("/fragments/cart", |_| async { Fragment::new(p().text("3 items")) });
+/// ```
+pub struct Fragment {
+    content: Node,
+    max_age: Option<u32>,
+}
+
+impl Fragment {
+    /// A fragment made of `content`.
+    pub fn new(content: impl Into<Node>) -> Self {
+        Fragment {
+            content: content.into(),
+            max_age: None,
+        }
+    }
+
+    /// Lets browsers and shared caches keep the fragment `seconds` seconds: only for a
+    /// fragment that is the same for every visitor.
+    #[must_use]
+    pub fn max_age(mut self, seconds: u32) -> Self {
+        self.max_age = Some(seconds);
+        self
+    }
+
+    /// Its HTML.
+    pub fn render(&self) -> String {
+        self.content.render()
+    }
+}
+
+impl IntoResponse for Fragment {
+    fn into_response(self) -> Response {
+        let cache = match self.max_age {
+            Some(seconds) => format!("public, max-age={seconds}"),
+            None => "private, no-store".to_owned(),
+        };
+        Response::new()
+            .header("content-type", "text/html; charset=utf-8")
+            .header("cache-control", cache)
+            .header("vary", "Cookie")
+            .header("x-robots-tag", "noindex")
+            .send(self.render())
+    }
 }
 
 impl IntoResponse for Page {

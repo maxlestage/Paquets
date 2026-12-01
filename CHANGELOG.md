@@ -6,6 +6,17 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Server islands**: `server_island(src, fallback)` (and `server_island_with`, with a trigger)
+  in a page, and `Fragment`, the response of the route that fills it (only its HTML, never kept by
+  caches unless `max_age`). The page's Content-Security-Policy allows the loader exactly, and only
+  on pages that have one (Astro's server islands, Next.js's partial prerendering).
+- Dialogs and popovers without code: `command_for(id, Command::..)` and `popover(Popover::..)`
+  (invoker commands and the Popover API, in every current browser), styled by the theme.
+- From Active, in the prelude: `linked` (Angular's `linkedSignal`), `optimistic` (React 19's
+  `useOptimistic`), `Resource::is_pending` and `latest` (Solid 2.0), `island_with` and `Hydrate`.
+
 ## [0.3.11] - 2026-11-19
 
 ### Changed

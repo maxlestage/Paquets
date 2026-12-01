@@ -143,7 +143,7 @@ pub use error::{Error, Result};
 #[cfg(not(target_arch = "wasm32"))]
 pub use kv::Kv;
 #[cfg(not(target_arch = "wasm32"))]
-pub use page::{Page, THEME};
+pub use page::{Fragment, Page, THEME};
 #[cfg(not(target_arch = "wasm32"))]
 pub use shield::{default_shield, shield};
 
@@ -209,9 +209,10 @@ pub mod prelude {
     // `main` is the program's function, so the tag is written `html::main()`.
     pub use active::html::{self, *};
     pub use active::{
-        Element, Event, Node, Prefetch, Seo, State, effect, el, fragment, fragment_dyn, indexed,
-        island, keyed, memo, on_cleanup, switch, text, text_dyn, untrack, use_mutation, use_query,
-        use_state,
+        Command, Element, Event, Hydrate, Node, Popover, Prefetch, Seo, State, effect, el,
+        fragment, fragment_dyn, indexed, island, island_with, keyed, linked, memo, on_cleanup,
+        optimistic, server_island, server_island_with, switch, text, text_dyn, untrack,
+        use_mutation, use_query, use_state,
     };
     pub use memoire_orm::{Database, Executor, LoadRelated, Model, Transaction};
     pub use serde_json::json;
@@ -226,7 +227,7 @@ pub mod prelude {
     #[cfg(not(target_arch = "wasm32"))]
     pub use crate::auth::AuthExt;
     #[cfg(not(target_arch = "wasm32"))]
-    pub use crate::{App, Db, Error, Kv, Page, Pwa, RequestExt, Result};
+    pub use crate::{App, Db, Error, Fragment, Kv, Page, Pwa, RequestExt, Result};
     #[cfg(not(target_arch = "wasm32"))]
     pub use memoire_orm::{Migration, Migrator};
     #[cfg(not(target_arch = "wasm32"))]

@@ -399,6 +399,73 @@ fn play(_canvas: &paquets::active::Dom) -> impl FnOnce() + use<> {
 
 Placez-le comme n'importe quel îlot : `island("scene", "", scene)`, avec une taille pour le canvas (`.scene { width: 100%; height: 360px; display: block }` dans le style de la page). Le serveur rend un canvas vide ; le navigateur lance le jeu, qui s'arrête quand l'îlot s'en va. Le jeu tourne aussi sans navigateur, dans les tests : `app.update()` exécute une image, et `RenderFrame::extract` liste ce que la caméra dessinerait. Le guide d'Active [La 3D, les jeux et la physique](https://active-c1883a966650.herokuapp.com/fr/docs/3d/) présente ses moteurs en entier.
 
+## Îlots serveur : les parties personnelles d'une page en cache
+
+Un îlot serveur est une partie de la page que le navigateur charge **après** la page, depuis sa
+propre adresse, sans WebAssembly (les server islands d'Astro, le partial prerendering de
+Next.js). La page reste la même pour tout le monde, donc un CDN ou le navigateur peut la garder ;
+ce qui dépend du visiteur — le panier, l'avatar, « connecté en tant que » — vient d'une route qui
+renvoie un `Fragment` :
+
+```rust
+use paquets::prelude::*;
+
+app.get("/", |_| async {
+    Page::new("Boutique").body(
+        div()
+            .child(h1().text("Boutique"))
+            // Ce qui s'affiche en attendant le fragment (et s'il échoue).
+            .child(server_island("/fragments/panier", p().text("Panier…"))),
+    )
+});
+
+app.get("/fragments/panier", |req: Request| async move {
+    let nombre = 3; // lire la session, la base…
+    Fragment::new(p().text(format!("{nombre} articles dans le panier")))
+});
+```
+
+- La page reçoit un petit script de chargement (environ 1,4 ko, seulement sur les pages qui ont
+  un îlot serveur), et sa Content-Security-Policy autorise exactement ce script.
+- Il ne charge que des adresses de la même origine, avec les cookies du visiteur, et remplace
+  l'emplacement par le HTML ; les scripts d'un fragment ne s'exécutent jamais. En cas d'erreur, le
+  contenu d'attente reste.
+- `server_island_with(src, attente, Hydrate::Visible)` attend que l'emplacement soit à l'écran
+  (`Hydrate::Idle`, `Hydrate::Interaction` et `Hydrate::Media(..)` marchent aussi).
+- Un `Fragment` n'est jamais gardé par les caches par défaut (`Cache-Control: private, no-store`,
+  `Vary: Cookie`) et n'est pas indexé seul ; `Fragment::new(..).max_age(60)` laisse les caches
+  garder un fragment identique pour tous.
+
+## Dialogues et popovers sans code
+
+Menus, dialogues et infobulles fonctionnent avec le HTML seul, dans tous les navigateurs actuels
+(invoker commands et API Popover) : pas besoin d'îlot.
+
+```rust
+div()
+    .child(button().command_for("menu", Command::TogglePopover).text("Menu"))
+    .child(nav().id("menu").popover(Popover::Auto).child(a().href("/compte").text("Compte")))
+    .child(button().command_for("confirmer", Command::ShowModal).text("Supprimer"))
+    .child(
+        dialog().id("confirmer")
+            .child(p().text("Supprimer cet élément ?"))
+            .child(button().command_for("confirmer", Command::Close).text("Annuler")),
+    )
+```
+
+Le thème intégré met en forme `dialog` et `[popover]`. Dans un îlot, `on_command` traite les
+commandes personnalisées (`Command::custom("--rafraichir")`).
+
+## Outils réactifs récents
+
+Les îlots ont aussi les idées les plus récentes des frameworks JavaScript, venues d'Active :
+
+| | Inspiré de | |
+|---|---|---|
+| `linked(move \|\| ...)` | `linkedSignal` d'Angular, Svelte 5 | un état calculé à partir d'autres que l'on peut quand même changer, remis à jour quand ses sources changent |
+| `resource.is_pending()`, `latest()` | Solid 2.0 | la valeur précédente reste à l'écran pendant que les nouvelles données arrivent |
+| `optimistic(etat).run(changement, action)` | `useOptimistic` de React 19, Solid 2.0 | montre tout de suite le résultat attendu, et l'abandonne si l'action échoue |
+
 ## Compiler pour la production
 
 ```sh

@@ -54,7 +54,7 @@ database, and a security shield in front of every request. Nothing to configure.
 | 🗄️ **Any database** | [Nuage DB](https://github.com/maxlestage/Nuage) by default in new projects; in memory, SQLite, PostgreSQL, MySQL/MariaDB, Redis, MongoDB, chosen by `NUAGE_URL` or `DATABASE_URL`. `#[model]` gives you typed queries and a REST API in one line. |
 | 🔎 **SEO pages** | Pages are finished HTML from the server: title, description, Open Graph, Twitter, canonical, JSON-LD. A built-in theme (light and dark) makes them look good without CSS. |
 | 📲 **Installable (PWA)** | `app.pwa(Pwa::new("My app"))`: a web app manifest and an offline service worker, so the app goes on the home screen and keeps working without network. |
-| 🏝️ **Islands** | The interactive parts are Rust components compiled to WebAssembly, and only those: the rest of the page ships no code. |
+| 🏝️ **Islands** | The interactive parts are Rust components compiled to WebAssembly, and only those: the rest of the page ships no code. **Server islands** (`server_island` + `Fragment`) keep a page cacheable while its personal parts load after it, and dialogs and popovers need no code at all. |
 | 🎮 **3D** | Active's engines: `paquets::scene` draws scenes with WebGL 2, `paquets::ecs` runs games made of entities, components and systems, in an island's canvas. Every 3D object has a mass, forces, gravity and collisions (`paquets::physics`). |
 | ⚡ **Fast** | Built on a server faster than actix-web and axum, a security pipeline of ≈ 6 µs, compile-time SQL. |
 | 📱 **Deploy from your phone** | Dockerfile, `heroku.yml`, `app.json` and GitHub Actions are generated: one tap on *Deploy to Heroku*. |

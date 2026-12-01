@@ -399,6 +399,71 @@ fn play(_canvas: &paquets::active::Dom) -> impl FnOnce() + use<> {
 
 Place it like any island: `island("scene", "", scene)`, with a size for the canvas (`.scene { width: 100%; height: 360px; display: block }` in the page's style). The server renders an empty canvas; the browser starts the game, which stops when the island goes. The game also runs without a browser, in tests: `app.update()` runs one frame, and `RenderFrame::extract` lists what the camera would draw. Active's guide [3D, games and physics](https://active-c1883a966650.herokuapp.com/en/docs/3d/) shows its engines in full.
 
+## Server islands: personal parts of a cached page
+
+A server island is a part of the page that the browser loads **after** the page, from its own
+address, with no WebAssembly (Astro's server islands, Next.js's partial prerendering). The page
+stays the same for everyone, so a CDN or the browser can keep it; what depends on the visitor —
+the cart, the avatar, "logged in as" — comes from a route that returns a `Fragment`:
+
+```rust
+use paquets::prelude::*;
+
+app.get("/", |_| async {
+    Page::new("Shop").body(
+        div()
+            .child(h1().text("Shop"))
+            // What is shown until the fragment arrives (and if it fails).
+            .child(server_island("/fragments/cart", p().text("Cart…"))),
+    )
+});
+
+app.get("/fragments/cart", |req: Request| async move {
+    let count = 3; // read the session, the database…
+    Fragment::new(p().text(format!("{count} items in the cart")))
+});
+```
+
+- The page gets a small loader script (about 1.4 kB, only on pages with a server island), and its
+  Content-Security-Policy allows exactly that script.
+- The loader fetches same-origin addresses only, with the visitor's cookies, and replaces the
+  placeholder with the HTML; scripts inside a fragment never run. On an error, the fallback stays.
+- `server_island_with(src, fallback, Hydrate::Visible)` waits until the placeholder is on screen
+  (`Hydrate::Idle`, `Hydrate::Interaction` and `Hydrate::Media(..)` work too).
+- A `Fragment` is never kept by caches by default (`Cache-Control: private, no-store`,
+  `Vary: Cookie`) and is not indexed on its own; `Fragment::new(..).max_age(60)` lets caches keep
+  a fragment that is the same for everyone.
+
+## Dialogs and popovers without code
+
+Menus, dialogs and tooltips work with HTML alone, in every current browser (invoker commands and
+the Popover API): no island needed.
+
+```rust
+div()
+    .child(button().command_for("menu", Command::TogglePopover).text("Menu"))
+    .child(nav().id("menu").popover(Popover::Auto).child(a().href("/account").text("Account")))
+    .child(button().command_for("confirm", Command::ShowModal).text("Delete"))
+    .child(
+        dialog().id("confirm")
+            .child(p().text("Delete this item?"))
+            .child(button().command_for("confirm", Command::Close).text("Cancel")),
+    )
+```
+
+The built-in theme styles `dialog` and `[popover]`. Inside an island, `on_command` handles custom
+commands (`Command::custom("--refresh")`).
+
+## Newer reactive tools
+
+Islands also have the newest ideas of JavaScript frameworks, from Active:
+
+| | Inspired by | |
+|---|---|---|
+| `linked(move \|\| ...)` | Angular `linkedSignal`, Svelte 5 | a state computed from others that you can still change, reset when its sources change |
+| `resource.is_pending()`, `latest()` | Solid 2.0 | the previous value stays on screen while new data loads |
+| `optimistic(state).run(change, action)` | React 19 `useOptimistic`, Solid 2.0 | shows the expected result at once, and drops it if the action fails |
+
 ## Building for production
 
 ```sh
