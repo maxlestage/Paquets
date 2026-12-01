@@ -4,8 +4,8 @@ version = 4
 
 [[package]]
 name = "active"
-version = "0.3.4"
-source = "git+https://github.com/maxlestage/Active#bc09b3a2e6658577f373f44f2220ae500f2122ab"
+version = "0.4.0"
+source = "git+https://github.com/maxlestage/Active#fcab3fcfdcb57cd7e7d6ce3d05cf71dbd04d900d"
 dependencies = [
  "approx",
  "arrayvec",
@@ -815,7 +815,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "memoire-orm"
 version = "0.2.9"
-source = "git+https://github.com/maxlestage/Memoire#d084b914e6367bfa78d9bf95b432480a89fa5eaf"
+source = "git+https://github.com/maxlestage/Memoire#883ce19d5ddab40cbddd68fdd4a9b75adb27839d"
 dependencies = [
  "async-lock",
  "bytes",
@@ -846,7 +846,7 @@ dependencies = [
 [[package]]
 name = "memoire-orm-derive"
 version = "0.2.9"
-source = "git+https://github.com/maxlestage/Memoire#d084b914e6367bfa78d9bf95b432480a89fa5eaf"
+source = "git+https://github.com/maxlestage/Memoire#883ce19d5ddab40cbddd68fdd4a9b75adb27839d"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1000,7 +1000,7 @@ dependencies = [
 
 [[package]]
 name = "paquets"
-version = "0.3.11"
+version = "0.4.0"
 dependencies = [
  "active",
  "base64 0.23.1",
@@ -1018,7 +1018,7 @@ dependencies = [
 
 [[package]]
 name = "paquets-macros"
-version = "0.3.11"
+version = "0.4.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1215,7 +1215,7 @@ dependencies = [
 [[package]]
 name = "pratique"
 version = "0.2.3"
-source = "git+https://github.com/maxlestage/Securite#2bab79b40a449921061ddd42d2d837c7c3d0e765"
+source = "git+https://github.com/maxlestage/Securite#b55254d75dad00d997e2461408d6180c84991c6e"
 dependencies = [
  "vitesse",
 ]
@@ -1447,7 +1447,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 [[package]]
 name = "securite"
 version = "0.2.3"
-source = "git+https://github.com/maxlestage/Securite#2bab79b40a449921061ddd42d2d837c7c3d0e765"
+source = "git+https://github.com/maxlestage/Securite#b55254d75dad00d997e2461408d6180c84991c6e"
 dependencies = [
  "aho-corasick",
  "argon2",
@@ -1964,7 +1964,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 [[package]]
 name = "vitesse"
 version = "0.2.3"
-source = "git+https://github.com/maxlestage/Vitesse#af1ec6fb973190246032178382cba8bdaf8a3387"
+source = "git+https://github.com/maxlestage/Vitesse#045eec23d2486e232d42a4742d716d89a44f09b9"
 dependencies = [
  "bytes",
  "form_urlencoded",

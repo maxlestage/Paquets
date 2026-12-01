@@ -6,6 +6,10 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
+On Active 0.4.0.
+
 ### Added
 
 - **Server islands**: `server_island(src, fallback)` (and `server_island_with`, with a trigger)
