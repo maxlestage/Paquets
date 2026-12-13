@@ -1,6 +1,6 @@
 # Base de données
 
-Paquets enregistre les données avec [memoire-orm](https://memoire-7f4525f1fdaf.herokuapp.com/), un ORM typé : une struct Rust décrit une table, et les requêtes s'écrivent en Rust, vérifiées par le compilateur. Le même code fonctionne sur [Nuage DB](nuage.md), la base par défaut des nouveaux projets, en mémoire, sur SQLite, PostgreSQL, MySQL/MariaDB, Redis ou MongoDB : la base de données est choisie par une URL. Cette page couvre les modèles, le choix de la base, la lecture et l'écriture, les transactions, les changements de schéma et le SQL brut.
+Paquets enregistre les données avec [memoire-orm](https://memoire-fxo6.onrender.com/), un ORM typé : une struct Rust décrit une table, et les requêtes s'écrivent en Rust, vérifiées par le compilateur. Le même code fonctionne sur [Nuage DB](nuage.md), la base par défaut des nouveaux projets, en mémoire, sur SQLite, PostgreSQL, MySQL/MariaDB, Redis ou MongoDB : la base de données est choisie par une URL. Cette page couvre les modèles, le choix de la base, la lecture et l'écriture, les transactions, les changements de schéma et le SQL brut.
 
 ## Modèles
 
@@ -158,7 +158,7 @@ let db = MemoryDb::open_with("data/app.memoire", StorageOptions::new().password(
 app.database(Db::from(db));
 ```
 
-Comme SQLite, cette base a besoin d'un disque persistant : pas sur Heroku. Voir [le moteur en mémoire de Memoire](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/memory/) pour la durabilité (`StorageOptions::sync`) et le compactage.
+Comme SQLite, cette base a besoin d'un disque persistant : pas sur Heroku. Voir [le moteur en mémoire de Memoire](https://memoire-fxo6.onrender.com/fr/docs/memory/) pour la durabilité (`StorageOptions::sync`) et le compactage.
 
 ## Les tables sont créées au démarrage
 
@@ -444,7 +444,7 @@ Le fonctionnement, et les règles à suivre :
 - N'appelez pas `create_table::<M>()` dans ces migrations pour un modèle enregistré avec `app.api` ou `app.model` : sa table a déjà été créée avant l'exécution de `on_start`, et la migration échouerait avec « table already exists ».
 
 > [!NOTE]
-> Pour renommer un champ, lancez la migration **avant** que l'application ne mette ses tables à jour, sinon le nouveau nom est ajouté comme une nouvelle colonne vide à côté de l'ancienne : ouvrez la base de données avec `Db::connect(&url).await?`, lancez le `Migrator`, puis confiez la base à l'application avec `app.database(db)` et démarrez-la avec `app.serve().await` dans `#[tokio::main]`. Le [guide des migrations](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/migrations/) de Memoire explique les migrations en détail.
+> Pour renommer un champ, lancez la migration **avant** que l'application ne mette ses tables à jour, sinon le nouveau nom est ajouté comme une nouvelle colonne vide à côté de l'ancienne : ouvrez la base de données avec `Db::connect(&url).await?`, lancez le `Migrator`, puis confiez la base à l'application avec `app.database(db)` et démarrez-la avec `app.serve().await` dans `#[tokio::main]`. Le [guide des migrations](https://memoire-fxo6.onrender.com/fr/docs/migrations/) de Memoire explique les migrations en détail.
 
 ## SQL brut
 
@@ -495,7 +495,7 @@ Avec PostgreSQL, le pool ouvre jusqu'à 4 connexions par cœur de processeur qua
 
 ## Pour aller plus loin
 
-La documentation de Memoire va plus loin : [modèles](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/models/), [requêtes](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/queries/) (jointures, agrégats, group by), [relations](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/relations/), [transactions](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/transactions/), [migrations](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/migrations/), [notifications de changements](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/events/) et une page par base de données. Tout fonctionne avec `req.db()` : elle accepte toutes les méthodes de modèle et toutes les requêtes. Dans Paquets, Memoire est réexporté sous `paquets::orm`.
+La documentation de Memoire va plus loin : [modèles](https://memoire-fxo6.onrender.com/fr/docs/models/), [requêtes](https://memoire-fxo6.onrender.com/fr/docs/queries/) (jointures, agrégats, group by), [relations](https://memoire-fxo6.onrender.com/fr/docs/relations/), [transactions](https://memoire-fxo6.onrender.com/fr/docs/transactions/), [migrations](https://memoire-fxo6.onrender.com/fr/docs/migrations/), [notifications de changements](https://memoire-fxo6.onrender.com/fr/docs/events/) et une page par base de données. Tout fonctionne avec `req.db()` : elle accepte toutes les méthodes de modèle et toutes les requêtes. Dans Paquets, Memoire est réexporté sous `paquets::orm`.
 
 ## Étapes suivantes
 

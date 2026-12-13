@@ -1,6 +1,6 @@
 <div align="center">
 
-[![Paquets: el framework full-stack más sencillo para Rust](https://raw.githubusercontent.com/maxlestage/Paquets/master/site/public/assets/og-image.png)](https://paquets-90dfc06b6fea.herokuapp.com/)
+[![Paquets: el framework full-stack más sencillo para Rust](https://raw.githubusercontent.com/maxlestage/Paquets/master/site/public/assets/og-image.png)](https://paquets.onrender.com/)
 
 # 📦 Paquets
 
@@ -14,7 +14,7 @@ Servidor, seguridad, base de datos, API REST, páginas optimizadas para SEO e is
 
 [English](README.md) · [Français](README.fr.md) · **Español**
 
-[Sitio web y documentación](https://paquets-90dfc06b6fea.herokuapp.com/) · [Desplegar en Heroku desde el móvil](#desplegar-desde-el-móvil)
+[Sitio web y documentación](https://paquets.onrender.com/) · [Desplegar en Heroku desde el móvil](#desplegar-desde-el-móvil)
 
 </div>
 
@@ -66,10 +66,10 @@ Paquets reúne cuatro crates, cada una utilizable por separado:
 
 | Paquete | Papel | En Paquets |
 |---|---|---|
-| [**Vitesse**](https://vitesse-f16135654c3d.herokuapp.com/) | Servidor HTTP al estilo de Express: rutas, middlewares, routers, WebSocket, sesiones, HTTPS, HTTP/2 y HTTP/3 | `App` (se desreferencia a `vitesse::App`), `Request`, `Json`, `Router`… |
-| [**Securite**](https://securite-2db4c1994be7.herokuapp.com/) | Middlewares de seguridad: WAF, límite de peticiones, CSRF, CORS, cabeceras y CSP, autenticación… | delante de cada petición, `app.security(...)` |
-| [**memoire-orm**](https://memoire-7f4525f1fdaf.herokuapp.com/) | ORM asíncrono tipado, SQL generado al compilar, SQL y NoSQL, relaciones y búsqueda de texto completo | `#[model]`, `req.db()`, `app.api::<M>()` |
-| [**active**](https://active-c1883a966650.herokuapp.com/) | Front-end: componentes, estado, renderizado en servidor, SEO, islas WebAssembly | `Page`, `div()`, `h1()`, `island(...)`, `use_state` |
+| [**Vitesse**](https://vitesse-6iu6.onrender.com/) | Servidor HTTP al estilo de Express: rutas, middlewares, routers, WebSocket, sesiones, HTTPS, HTTP/2 y HTTP/3 | `App` (se desreferencia a `vitesse::App`), `Request`, `Json`, `Router`… |
+| [**Securite**](https://securite-kzei.onrender.com/) | Middlewares de seguridad: WAF, límite de peticiones, CSRF, CORS, cabeceras y CSP, autenticación… | delante de cada petición, `app.security(...)` |
+| [**memoire-orm**](https://memoire-fxo6.onrender.com/) | ORM asíncrono tipado, SQL generado al compilar, SQL y NoSQL, relaciones y búsqueda de texto completo | `#[model]`, `req.db()`, `app.api::<M>()` |
+| [**active**](https://active-w461.onrender.com/) | Front-end: componentes, estado, renderizado en servidor, SEO, islas WebAssembly | `Page`, `div()`, `h1()`, `island(...)`, `use_state` |
 
 ## Nuage DB, la base por defecto
 
@@ -169,7 +169,7 @@ async fn funciona() {
 
 ## Documentación
 
-Todo está explicado en el [sitio web](https://paquets-90dfc06b6fea.herokuapp.com/es/docs/) y en
+Todo está explicado en el [sitio web](https://paquets.onrender.com/es/docs/) y en
 [`docs/`](docs/es/README.md), en español, [inglés](docs/en/README.md) y [francés](docs/fr/README.md):
 
 | Primeros pasos | Lo esencial | Más allá | Desplegar | Referencia |
@@ -261,4 +261,4 @@ derechos al autor, como indica la licencia.
 ## Créditos
 
 Diseñado y desarrollado por Maxime Nathan Lestage,
-dentro de una misma familia de proyectos Rust: [Active](https://active-c1883a966650.herokuapp.com/), [Vitesse](https://vitesse-f16135654c3d.herokuapp.com/), [Securite](https://securite-2db4c1994be7.herokuapp.com/), [Memoire](https://memoire-7f4525f1fdaf.herokuapp.com/), [Nuage DB](https://github.com/maxlestage/Nuage) y [Paquets](https://paquets-90dfc06b6fea.herokuapp.com/).
+dentro de una misma familia de proyectos Rust: [Active](https://active-w461.onrender.com/), [Vitesse](https://vitesse-6iu6.onrender.com/), [Securite](https://securite-kzei.onrender.com/), [Memoire](https://memoire-fxo6.onrender.com/), [Nuage DB](https://github.com/maxlestage/Nuage) y [Paquets](https://paquets.onrender.com/).

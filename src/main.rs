@@ -43,7 +43,7 @@ Options of `new`:
   --minimal       one src/main.rs, no islands (no WebAssembly tools needed)
   --path <dir>    use a local checkout of Paquets instead of the published one
 
-Documentation: https://paquets-90dfc06b6fea.herokuapp.com/";
+Documentation: https://paquets.onrender.com/";
 
 fn help() -> String {
     HELP.replace("{MAKE}", cli::make::USAGE)

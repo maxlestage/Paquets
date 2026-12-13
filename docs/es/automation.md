@@ -81,7 +81,7 @@ Si se rechaza el push a `master` (`403` o «protected branch»), consulta [Prote
 
 ## El sitio web
 
-El sitio web de Paquets (en `site/`) es una aplicación Paquets: páginas renderizadas en el servidor con Active, islas en WebAssembly, una demo en vivo y una API REST. Lo sirve únicamente Heroku, en <https://paquets-90dfc06b6fea.herokuapp.com>, y lo despliega el workflow **Deploy to Heroku** después de cada fusión automática, como cualquier aplicación Paquets (consulta [Heroku](deploy-heroku-mobile.md)). GitHub solo aloja el código.
+El sitio web de Paquets (en `site/`) es una aplicación Paquets: páginas renderizadas en el servidor con Active, islas en WebAssembly, una demo en vivo y una API REST. Lo sirve únicamente Heroku, en <https://paquets.onrender.com>, y lo despliega el workflow **Deploy to Heroku** después de cada fusión automática, como cualquier aplicación Paquets (consulta [Heroku](deploy-heroku-mobile.md)). GitHub solo aloja el código.
 
 El job **Website** de la CI comprueba además que el sitio se puede seguir exportando a archivos estáticos con su propio código de servidor (`cd site && cargo run --release -- export dist`), el mismo comando `export` que tus aplicaciones pueden usar para publicar una copia estática en cualquier lugar.
 

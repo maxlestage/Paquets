@@ -275,7 +275,7 @@ La feature `nuage` est activée par défaut. Un projet qui ne l'utilise pas peut
 - **Le mode local sert au développement** : il tient toute la base en mémoire pendant que l'application tourne, et n'a ni branches, ni console, ni tableau de bord (lancez un serveur pour cela).
 - **Les jointures, `GROUP BY` et les agrégats** autres que `COUNT(*)` lisent en mémoire les lignes qu'ils combinent, après les filtres de chaque table.
 
-Le guide complet de Nuage DB, avec ses sauvegardes, ses transactions et tous ses réglages, est dans [la documentation de Memoire](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/nuage/) et le [dépôt Nuage](https://github.com/maxlestage/Nuage).
+Le guide complet de Nuage DB, avec ses sauvegardes, ses transactions et tous ses réglages, est dans [la documentation de Memoire](https://memoire-fxo6.onrender.com/fr/docs/nuage/) et le [dépôt Nuage](https://github.com/maxlestage/Nuage).
 
 ## Étapes suivantes
 

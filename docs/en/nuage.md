@@ -275,7 +275,7 @@ The `nuage` feature is on by default. A project that doesn't use it can leave it
 - **The local mode is for development**: it holds the whole database in memory while the app runs, and has no branches, console or dashboard (run a server for them).
 - **Joins, `GROUP BY` and aggregates** other than `COUNT(*)` read the rows they combine into memory, after the filters of each table.
 
-The whole guide of Nuage DB, with its backups, transactions and every setting, is in [Memoire's documentation](https://memoire-7f4525f1fdaf.herokuapp.com/en/docs/nuage/) and the [Nuage repository](https://github.com/maxlestage/Nuage).
+The whole guide of Nuage DB, with its backups, transactions and every setting, is in [Memoire's documentation](https://memoire-fxo6.onrender.com/en/docs/nuage/) and the [Nuage repository](https://github.com/maxlestage/Nuage).
 
 ## Next steps
 

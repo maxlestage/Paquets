@@ -1,6 +1,6 @@
 # Authentication
 
-`app.auth(Auth::new())` adds accounts to an app in one line, like Laravel Breeze: sign up, log in, log out, forgotten passwords, two-factor codes, and the pages that go with them. Everything relies on [Securite](https://securite-2db4c1994be7.herokuapp.com/): Argon2id hashing, login throttling, signed cookies and links, TOTP codes.
+`app.auth(Auth::new())` adds accounts to an app in one line, like Laravel Breeze: sign up, log in, log out, forgotten passwords, two-factor codes, and the pages that go with them. Everything relies on [Securite](https://securite-kzei.onrender.com/): Argon2id hashing, login throttling, signed cookies and links, TOTP codes.
 
 ## One line
 

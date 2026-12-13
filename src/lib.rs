@@ -32,10 +32,10 @@
 //!
 //! | Package | Role in Paquets | Re-exported as |
 //! |---|---|---|
-//! | [vitesse](https://vitesse-f16135654c3d.herokuapp.com/) | HTTP server in the style of Express: routes, middlewares, WebSocket | [`vitesse`], [`App`] dereferences to `vitesse::App` |
-//! | [securite](https://securite-2db4c1994be7.herokuapp.com/) | security in front of every request: WAF, rate limit, CSRF, headers… | [`securite`], [`App::security`] |
-//! | [memoire-orm](https://memoire-7f4525f1fdaf.herokuapp.com/) | database: Nuage DB, memory, SQLite, PostgreSQL, MySQL, Redis, MongoDB | [`orm`], [`Db`], [`macro@model`] |
-//! | [active](https://active-c1883a966650.herokuapp.com/) | pages rendered on the server, SEO tags, WebAssembly islands | [`active`], [`Page`] |
+//! | [vitesse](https://vitesse-6iu6.onrender.com/) | HTTP server in the style of Express: routes, middlewares, WebSocket | [`vitesse`], [`App`] dereferences to `vitesse::App` |
+//! | [securite](https://securite-kzei.onrender.com/) | security in front of every request: WAF, rate limit, CSRF, headers… | [`securite`], [`App::security`] |
+//! | [memoire-orm](https://memoire-fxo6.onrender.com/) | database: Nuage DB, memory, SQLite, PostgreSQL, MySQL, Redis, MongoDB | [`orm`], [`Db`], [`macro@model`] |
+//! | [active](https://active-w461.onrender.com/) | pages rendered on the server, SEO tags, WebAssembly islands | [`active`], [`Page`] |
 //!
 //! ## In handlers
 //!
@@ -67,8 +67,8 @@
 //! ## Guide
 //!
 //! The complete documentation, in English, French and Spanish, is on the
-//! [Paquets website](https://paquets-90dfc06b6fea.herokuapp.com/) and in the
-//! [`docs/` folder](https://paquets-90dfc06b6fea.herokuapp.com/en/docs/) of the
+//! [Paquets website](https://paquets.onrender.com/) and in the
+//! [`docs/` folder](https://paquets.onrender.com/en/docs/) of the
 //! repository: getting started, every concept, deployment to Heroku from a phone,
 //! publishing on crates.io.
 //!
@@ -90,8 +90,8 @@
 //! | `browser-storage` | | `orm::web`: a state store and a database in `localStorage`, for islands; [`IndexedDbStorage`] keeps them in IndexedDB |
 
 #![doc(
-    html_logo_url = "https://paquets-90dfc06b6fea.herokuapp.com/assets/logo.svg",
-    html_favicon_url = "https://paquets-90dfc06b6fea.herokuapp.com/assets/logo.svg"
+    html_logo_url = "https://paquets.onrender.com/assets/logo.svg",
+    html_favicon_url = "https://paquets.onrender.com/assets/logo.svg"
 )]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![forbid(unsafe_code)]
@@ -154,7 +154,7 @@ pub use active::pwa::Manifest as Pwa;
 /// The version of this crate, e.g. `"0.4.0"`.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// Front end: views, state, SEO tags, islands ([active](https://active-c1883a966650.herokuapp.com/)).
+/// Front end: views, state, SEO tags, islands ([active](https://active-w461.onrender.com/)).
 pub use active;
 /// Active's game engine: entities, components, systems, an `App` with plugins and
 /// schedules, 3D in physical light units and physics, run in an island's canvas with
@@ -166,24 +166,24 @@ pub use active::physics;
 /// Active's 3D scene: meshes, lights and cameras, drawn with WebGL 2 in an island's canvas
 /// (`active::scene`; the renderer comes with the `client` feature).
 pub use active::scene;
-/// Database: models, queries, transactions, migrations ([memoire-orm](https://memoire-7f4525f1fdaf.herokuapp.com/)).
+/// Database: models, queries, transactions, migrations ([memoire-orm](https://memoire-fxo6.onrender.com/)).
 pub use memoire_orm as orm;
 
 #[cfg(feature = "browser-storage")]
 mod indexeddb;
 #[cfg(feature = "browser-storage")]
 pub use indexeddb::IndexedDbStorage;
-/// Everyday middlewares ([pratique](https://securite-2db4c1994be7.herokuapp.com/)): `Idempotency`
+/// Everyday middlewares ([pratique](https://securite-kzei.onrender.com/)): `Idempotency`
 /// (a `POST` sent again gets the first answer again), response cache, access logs, metrics,
 /// health checks, maintenance mode…
 #[cfg(not(target_arch = "wasm32"))]
 pub use pratique;
-/// Security middlewares ([securite](https://securite-2db4c1994be7.herokuapp.com/)).
+/// Security middlewares ([securite](https://securite-kzei.onrender.com/)).
 #[cfg(not(target_arch = "wasm32"))]
 pub use securite;
 pub use serde;
 pub use serde_json;
-/// HTTP server ([vitesse](https://vitesse-f16135654c3d.herokuapp.com/)).
+/// HTTP server ([vitesse](https://vitesse-6iu6.onrender.com/)).
 #[cfg(not(target_arch = "wasm32"))]
 pub use vitesse;
 /// Testing an application without opening a port: see [`App::test`].

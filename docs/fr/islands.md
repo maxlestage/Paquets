@@ -225,7 +225,7 @@ Les props font partie du HTML : gardez-les légères, et n'y mettez jamais de se
 - **Les îlots sont indépendants.** Chaque îlot a ses propres états. Si deux parties d'une page doivent réagir l'une à l'autre (un filtre et une liste), faites-en un seul îlot, partagez une requête (voir [Charger des données](#charger-des-données--use_query-et-use_mutation)), ou partagez un store (voir [Garder des données dans le navigateur](#garder-des-données-dans-le-navigateur)).
 - **Le même balisage des deux côtés.** N'utilisez `#[cfg(target_arch = "wasm32")]` que pour le comportement, jamais pour changer ce qui est rendu.
 - **Les noms doivent correspondre.** Un îlot dont le nom n'est pas dans `start()` reste tout simplement statique, sans la moindre erreur.
-- **Les données du serveur.** Pour lire ou envoyer des données une fois la page chargée, appelez votre API avec le `fetch` du navigateur via `web-sys` et `wasm-bindgen-futures` (voir [le guide des événements d'active](https://active-c1883a966650.herokuapp.com/fr/docs/events/)), ou utilisez un simple formulaire HTML qui envoie ses données à une route. Enveloppez ces appels dans `use_query` et `use_mutation` pour mettre leurs données en cache et les partager (voir plus bas).
+- **Les données du serveur.** Pour lire ou envoyer des données une fois la page chargée, appelez votre API avec le `fetch` du navigateur via `web-sys` et `wasm-bindgen-futures` (voir [le guide des événements d'active](https://active-w461.onrender.com/fr/docs/events/)), ou utilisez un simple formulaire HTML qui envoie ses données à une route. Enveloppez ces appels dans `use_query` et `use_mutation` pour mettre leurs données en cache et les partager (voir plus bas).
 
 ## Charger des données : `use_query` et `use_mutation`
 
@@ -325,7 +325,7 @@ pub fn add_to_cart(product: &str) -> Node {
 }
 ```
 
-Les données restent dans le navigateur : le serveur ne les voit jamais, sauf si un îlot les envoie (à votre API, avec `fetch`). Voir [le guide du stockage dans le navigateur](https://memoire-7f4525f1fdaf.herokuapp.com/fr/docs/browser-storage/) de Memoire pour les versions et les migrations, `SessionStorage` et `LocalStorageDb`.
+Les données restent dans le navigateur : le serveur ne les voit jamais, sauf si un îlot les envoie (à votre API, avec `fetch`). Voir [le guide du stockage dans le navigateur](https://memoire-fxo6.onrender.com/fr/docs/browser-storage/) de Memoire pour les versions et les migrations, `SessionStorage` et `LocalStorageDb`.
 
 ## De la 3D dans un îlot
 
@@ -397,7 +397,7 @@ fn play(_canvas: &paquets::active::Dom) -> impl FnOnce() + use<> {
 }
 ```
 
-Placez-le comme n'importe quel îlot : `island("scene", "", scene)`, avec une taille pour le canvas (`.scene { width: 100%; height: 360px; display: block }` dans le style de la page). Le serveur rend un canvas vide ; le navigateur lance le jeu, qui s'arrête quand l'îlot s'en va. Le jeu tourne aussi sans navigateur, dans les tests : `app.update()` exécute une image, et `RenderFrame::extract` liste ce que la caméra dessinerait. Le guide d'Active [La 3D, les jeux et la physique](https://active-c1883a966650.herokuapp.com/fr/docs/3d/) présente ses moteurs en entier.
+Placez-le comme n'importe quel îlot : `island("scene", "", scene)`, avec une taille pour le canvas (`.scene { width: 100%; height: 360px; display: block }` dans le style de la page). Le serveur rend un canvas vide ; le navigateur lance le jeu, qui s'arrête quand l'îlot s'en va. Le jeu tourne aussi sans navigateur, dans les tests : `app.update()` exécute une image, et `RenderFrame::extract` liste ce que la caméra dessinerait. Le guide d'Active [La 3D, les jeux et la physique](https://active-w461.onrender.com/fr/docs/3d/) présente ses moteurs en entier.
 
 ## Îlots serveur : les parties personnelles d'une page en cache
 
@@ -535,7 +535,7 @@ Le fichier `.wasm` porte le nom du paquet, avec `-` remplacé par `_`.
 
 ## Pour aller plus loin
 
-Les îlots, les états et les événements viennent d'[Active](https://active-c1883a966650.herokuapp.com/). Sa documentation va plus loin : [îlots](https://active-c1883a966650.herokuapp.com/fr/docs/islands/), [état et effets](https://active-c1883a966650.herokuapp.com/fr/docs/state/), [événements](https://active-c1883a966650.herokuapp.com/fr/docs/events/), et [applications côté client](https://active-c1883a966650.herokuapp.com/fr/docs/client-app/) (`paquets::mount_to`, `navigate` et `location` avec la feature `client`).
+Les îlots, les états et les événements viennent d'[Active](https://active-w461.onrender.com/). Sa documentation va plus loin : [îlots](https://active-w461.onrender.com/fr/docs/islands/), [état et effets](https://active-w461.onrender.com/fr/docs/state/), [événements](https://active-w461.onrender.com/fr/docs/events/), et [applications côté client](https://active-w461.onrender.com/fr/docs/client-app/) (`paquets::mount_to`, `navigate` et `location` avec la feature `client`).
 
 ## Étapes suivantes
 

@@ -1,6 +1,6 @@
 # Autenticación
 
-`app.auth(Auth::new())` añade cuentas a una aplicación en una línea, como Laravel Breeze: registro, inicio y cierre de sesión, contraseña olvidada, códigos de dos factores, y las páginas que los acompañan. Todo se apoya en [Securite](https://securite-2db4c1994be7.herokuapp.com/): hash Argon2id, límite de intentos de inicio de sesión, cookies y enlaces firmados, códigos TOTP.
+`app.auth(Auth::new())` añade cuentas a una aplicación en una línea, como Laravel Breeze: registro, inicio y cierre de sesión, contraseña olvidada, códigos de dos factores, y las páginas que los acompañan. Todo se apoya en [Securite](https://securite-kzei.onrender.com/): hash Argon2id, límite de intentos de inicio de sesión, cookies y enlaces firmados, códigos TOTP.
 
 ## Una línea
 

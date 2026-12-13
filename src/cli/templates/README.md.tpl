@@ -1,6 +1,6 @@
 # {{title}}
 
-A full-stack Rust app built with [Paquets](https://paquets-90dfc06b6fea.herokuapp.com/) 📦:
+A full-stack Rust app built with [Paquets](https://paquets.onrender.com/) 📦:
 server, security, database, REST API, pages{{readme_islands}}, installable on phones
 (PWA) and usable offline.
 
@@ -33,6 +33,6 @@ token): the same code then uses the server. `NUAGE_BRANCH=preview` runs on a bra
 in an instant. Without `NUAGE_URL`, the data stays on the dyno's disk, erased at each restart.
 `DATABASE_URL` (Heroku Postgres…) still works when `NUAGE_URL` is not set.
 
-Nuage DB guide: https://paquets-90dfc06b6fea.herokuapp.com/en/docs/nuage/
+Nuage DB guide: https://paquets.onrender.com/en/docs/nuage/
 
-Guide: https://paquets-90dfc06b6fea.herokuapp.com/en/docs/deploy-heroku-mobile/
+Guide: https://paquets.onrender.com/en/docs/deploy-heroku-mobile/

@@ -225,7 +225,7 @@ Props are part of the HTML: keep them small, and never put secrets in them.
 - **Islands are independent.** Each island has its own states. If two parts of a page must react to each other (a filter and a list), make them one island, share a query (see [Loading data](#loading-data-use_query-and-use_mutation)), or share a store (see [Keeping data in the browser](#keeping-data-in-the-browser)).
 - **The same markup on both sides.** Use `#[cfg(target_arch = "wasm32")]` only for behaviour, never to change what is rendered.
 - **Names must match.** An island whose name is not in `start()` simply stays static, without any error.
-- **Data from the server.** To read or send data after the page has loaded, call your API with the browser's `fetch` through `web-sys` and `wasm-bindgen-futures` (see [Active's events guide](https://active-c1883a966650.herokuapp.com/en/docs/events/)), or use a plain HTML form that posts to a route. Wrap those calls in `use_query` and `use_mutation` to cache and share their data (see below).
+- **Data from the server.** To read or send data after the page has loaded, call your API with the browser's `fetch` through `web-sys` and `wasm-bindgen-futures` (see [Active's events guide](https://active-w461.onrender.com/en/docs/events/)), or use a plain HTML form that posts to a route. Wrap those calls in `use_query` and `use_mutation` to cache and share their data (see below).
 
 ## Loading data: `use_query` and `use_mutation`
 
@@ -325,7 +325,7 @@ pub fn add_to_cart(product: &str) -> Node {
 }
 ```
 
-The data stays in the browser: the server never sees it unless an island sends it (to your API, with `fetch`). See Memoire's [browser storage guide](https://memoire-7f4525f1fdaf.herokuapp.com/en/docs/browser-storage/) for versions and migrations, `SessionStorage` and `LocalStorageDb`.
+The data stays in the browser: the server never sees it unless an island sends it (to your API, with `fetch`). See Memoire's [browser storage guide](https://memoire-fxo6.onrender.com/en/docs/browser-storage/) for versions and migrations, `SessionStorage` and `LocalStorageDb`.
 
 ## 3D in an island
 
@@ -397,7 +397,7 @@ fn play(_canvas: &paquets::active::Dom) -> impl FnOnce() + use<> {
 }
 ```
 
-Place it like any island: `island("scene", "", scene)`, with a size for the canvas (`.scene { width: 100%; height: 360px; display: block }` in the page's style). The server renders an empty canvas; the browser starts the game, which stops when the island goes. The game also runs without a browser, in tests: `app.update()` runs one frame, and `RenderFrame::extract` lists what the camera would draw. Active's guide [3D, games and physics](https://active-c1883a966650.herokuapp.com/en/docs/3d/) shows its engines in full.
+Place it like any island: `island("scene", "", scene)`, with a size for the canvas (`.scene { width: 100%; height: 360px; display: block }` in the page's style). The server renders an empty canvas; the browser starts the game, which stops when the island goes. The game also runs without a browser, in tests: `app.update()` runs one frame, and `RenderFrame::extract` lists what the camera would draw. Active's guide [3D, games and physics](https://active-w461.onrender.com/en/docs/3d/) shows its engines in full.
 
 ## Server islands: personal parts of a cached page
 
@@ -533,7 +533,7 @@ The `.wasm` file is named after the package, with `-` replaced by `_`.
 
 ## Learn more
 
-Islands, states and events come from [Active](https://active-c1883a966650.herokuapp.com/). Its documentation goes further: [islands](https://active-c1883a966650.herokuapp.com/en/docs/islands/), [state and effects](https://active-c1883a966650.herokuapp.com/en/docs/state/), [events](https://active-c1883a966650.herokuapp.com/en/docs/events/), and [client-side apps](https://active-c1883a966650.herokuapp.com/en/docs/client-app/) (`paquets::mount_to`, `navigate` and `location` with the `client` feature).
+Islands, states and events come from [Active](https://active-w461.onrender.com/). Its documentation goes further: [islands](https://active-w461.onrender.com/en/docs/islands/), [state and effects](https://active-w461.onrender.com/en/docs/state/), [events](https://active-w461.onrender.com/en/docs/events/), and [client-side apps](https://active-w461.onrender.com/en/docs/client-app/) (`paquets::mount_to`, `navigate` and `location` with the `client` feature).
 
 ## Next steps
 

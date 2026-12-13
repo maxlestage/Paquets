@@ -1,6 +1,6 @@
 # Documentation de Paquets
 
-Tout ce qu'il faut pour créer des applications web full-stack avec Paquets 📦, le framework full-stack le plus simple pour Rust : de votre première page jusqu'à un déploiement fait depuis votre téléphone. Vous pouvez aussi lire ces pages sur le site : https://paquets-90dfc06b6fea.herokuapp.com/
+Tout ce qu'il faut pour créer des applications web full-stack avec Paquets 📦, le framework full-stack le plus simple pour Rust : de votre première page jusqu'à un déploiement fait depuis votre téléphone. Vous pouvez aussi lire ces pages sur le site : https://paquets.onrender.com/
 
 ## Démarrer
 
@@ -49,6 +49,6 @@ Tout ce qu'il faut pour créer des applications web full-stack avec Paquets 📦
 ## Autres ressources
 
 - Référence de l'API générée à partir du code source : https://docs.rs/paquets
-- Code source, issues et exemples : https://paquets-90dfc06b6fea.herokuapp.com/
-- Les quatre paquets : [Vitesse](https://vitesse-f16135654c3d.herokuapp.com/), [Securite](https://securite-2db4c1994be7.herokuapp.com/), [memoire-orm](https://memoire-7f4525f1fdaf.herokuapp.com/), [Active](https://active-c1883a966650.herokuapp.com/), et la base de données, [Nuage DB](https://github.com/maxlestage/Nuage)
+- Code source, issues et exemples : https://paquets.onrender.com/
+- Les quatre paquets : [Vitesse](https://vitesse-6iu6.onrender.com/), [Securite](https://securite-kzei.onrender.com/), [memoire-orm](https://memoire-fxo6.onrender.com/), [Active](https://active-w461.onrender.com/), et la base de données, [Nuage DB](https://github.com/maxlestage/Nuage)
 - Aussi disponible en [anglais](../en/README.md) et en [espagnol](../es/README.md).

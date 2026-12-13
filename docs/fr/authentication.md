@@ -1,6 +1,6 @@
 # Authentification
 
-`app.auth(Auth::new())` ajoute des comptes à une application en une ligne, comme Laravel Breeze : inscription, connexion, déconnexion, mot de passe oublié, codes à deux facteurs, et les pages qui vont avec. Tout repose sur [Securite](https://securite-2db4c1994be7.herokuapp.com/) : hachage Argon2id, limitation des tentatives de connexion, cookies et liens signés, codes TOTP.
+`app.auth(Auth::new())` ajoute des comptes à une application en une ligne, comme Laravel Breeze : inscription, connexion, déconnexion, mot de passe oublié, codes à deux facteurs, et les pages qui vont avec. Tout repose sur [Securite](https://securite-kzei.onrender.com/) : hachage Argon2id, limitation des tentatives de connexion, cookies et liens signés, codes TOTP.
 
 ## Une ligne
 

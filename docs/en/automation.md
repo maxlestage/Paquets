@@ -81,7 +81,7 @@ If the push to `master` is refused (`403` or "protected branch"), see [Branch pr
 
 ## The website
 
-The Paquets website (in `site/`) is a Paquets app: pages rendered on the server with Active, islands in WebAssembly, a live demo and a REST API. It is served by Heroku only, at <https://paquets-90dfc06b6fea.herokuapp.com>, and deployed by the **Deploy to Heroku** workflow after each automatic merge, like any Paquets app (see [Heroku](deploy-heroku-mobile.md)). GitHub only hosts the code.
+The Paquets website (in `site/`) is a Paquets app: pages rendered on the server with Active, islands in WebAssembly, a live demo and a REST API. It is served by Heroku only, at <https://paquets.onrender.com>, and deployed by the **Deploy to Heroku** workflow after each automatic merge, like any Paquets app (see [Heroku](deploy-heroku-mobile.md)). GitHub only hosts the code.
 
 The **Website** job of the CI also checks that the site can still be exported to static files with its own server code (`cd site && cargo run --release -- export dist`), the same `export` command your apps can use to publish a static copy anywhere.
 

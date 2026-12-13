@@ -12,12 +12,12 @@ pub const LICENSE_PATH: &str = "/LICENSE.txt";
 /// The sister projects of Paquets, by the same author: (name, website). The footer links
 /// them in this order; `i18n::Texts::footer_projects` describes each one in the same order.
 pub const ECOSYSTEM: [(&str, &str); 6] = [
-    ("Active", "https://active-c1883a966650.herokuapp.com/"),
-    ("Vitesse", "https://vitesse-f16135654c3d.herokuapp.com/"),
-    ("Securite", "https://securite-2db4c1994be7.herokuapp.com/"),
-    ("Memoire", "https://memoire-7f4525f1fdaf.herokuapp.com/"),
+    ("Active", "https://active-w461.onrender.com/"),
+    ("Vitesse", "https://vitesse-6iu6.onrender.com/"),
+    ("Securite", "https://securite-kzei.onrender.com/"),
+    ("Memoire", "https://memoire-fxo6.onrender.com/"),
     ("Nuage DB", NUAGE),
-    ("Paquets", "https://paquets-90dfc06b6fea.herokuapp.com/"),
+    ("Paquets", "https://paquets.onrender.com/"),
 ];
 
 /// Nuage DB, the default database of Paquets projects: its repository.
@@ -43,7 +43,7 @@ pub struct Package {
 pub const PACKAGES: [Package; 4] = [
     Package {
         name: "Vitesse",
-        site: "https://vitesse-f16135654c3d.herokuapp.com/",
+        site: "https://vitesse-6iu6.onrender.com/",
         glyph: "V",
         color: "#ffc24b",
         figure: "349k req/s",
@@ -51,7 +51,7 @@ pub const PACKAGES: [Package; 4] = [
     },
     Package {
         name: "Securite",
-        site: "https://securite-2db4c1994be7.herokuapp.com/",
+        site: "https://securite-kzei.onrender.com/",
         glyph: "S",
         color: "#ff4fa3",
         figure: "≈ 6 µs",
@@ -59,7 +59,7 @@ pub const PACKAGES: [Package; 4] = [
     },
     Package {
         name: "Memoire",
-        site: "https://memoire-7f4525f1fdaf.herokuapp.com/",
+        site: "https://memoire-fxo6.onrender.com/",
         glyph: "M",
         color: "#8b6dff",
         figure: "7 DB",
@@ -67,7 +67,7 @@ pub const PACKAGES: [Package; 4] = [
     },
     Package {
         name: "Active",
-        site: "https://active-c1883a966650.herokuapp.com/",
+        site: "https://active-w461.onrender.com/",
         glyph: "A",
         color: "#22d3ee",
         figure: "36.8 kB",

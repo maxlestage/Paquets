@@ -1,8 +1,8 @@
 # The Paquets website
 
-The website and documentation hub of [Paquets](https://paquets-90dfc06b6fea.herokuapp.com/),
+The website and documentation hub of [Paquets](https://paquets.onrender.com/),
 written **with Paquets**: the server is a `paquets::App`, the pages are `paquets::Page`s
-built with [Active](https://active-c1883a966650.herokuapp.com/) views, and the interactive
+built with [Active](https://active-w461.onrender.com/) views, and the interactive
 parts are active islands compiled to WebAssembly. English, French and Spanish.
 
 | Part | Where |
@@ -55,7 +55,7 @@ otherwise), `BASE_PATH`, `DOCS_DIR` (the Markdown pages; `../docs` by default, t
 
 ## Static export
 
-The website is served by Heroku only, at <https://paquets-90dfc06b6fea.herokuapp.com/>.
+The website is served by Heroku only, at <https://paquets.onrender.com/>.
 It can still be exported to static files, which the CI checks on every push (no host
 publishes them):
 

@@ -17,7 +17,7 @@
 //! );
 //! ```
 //!
-//! Everything is built on [securite](https://securite-2db4c1994be7.herokuapp.com/):
+//! Everything is built on [securite](https://securite-kzei.onrender.com/):
 //!
 //! - passwords are hashed with **Argon2id** ([`PasswordHasher`]), off the async
 //!   threads, and unknown e-mail addresses take as long as known ones;

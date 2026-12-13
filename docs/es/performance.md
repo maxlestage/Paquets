@@ -17,7 +17,7 @@ Peticiones por segundo en una VM de 4 vCPU, con el servidor fijado en 2 núcleos
 | `POST /echo` (lee y devuelve JSON) | 81 171 (24.4 µs) | 115 069 (17.1 µs) | **171 438 (10.8 µs)** |
 | `GET /` en pipeline ×16 | 171 985 (11.5 µs) | 983 771 (2.0 µs) | **1 770 173 (0.97 µs)** |
 
-La metodología, los otros frameworks medidos (Express, Drogon) y la forma de reproducir estas cifras están en la [guía de rendimiento de Vitesse](https://vitesse-f16135654c3d.herokuapp.com/es/docs/performance/).
+La metodología, los otros frameworks medidos (Express, Drogon) y la forma de reproducir estas cifras están en la [guía de rendimiento de Vitesse](https://vitesse-6iu6.onrender.com/es/docs/performance/).
 
 ### El escudo (Securite)
 
@@ -32,7 +32,7 @@ Todo el pipeline recomendado (identificador de petición, higiene, filtro de mé
 | Sycamore 0.9 | 33.0 µs | 45.8 kB | 227 ms |
 | Dioxus 0.7 | 24.2 µs | 170.4 kB | 339 ms |
 
-El bundle más pequeño de todos, y un renderizado en el servidor 2.4 veces más rápido que el del otro framework que fusiona las etiquetas SEO de los componentes (Leptos con leptos_meta). Un motor de plantillas sin fusión de SEO, como maud, renderiza más rápido (1.4 µs), pero no envía nada al navegador. Los detalles están en los [benchmarks de Active](https://active-c1883a966650.herokuapp.com/es/docs/benchmarks/).
+El bundle más pequeño de todos, y un renderizado en el servidor 2.4 veces más rápido que el del otro framework que fusiona las etiquetas SEO de los componentes (Leptos con leptos_meta). Un motor de plantillas sin fusión de SEO, como maud, renderiza más rápido (1.4 µs), pero no envía nada al navegador. Los detalles están en los [benchmarks de Active](https://active-w461.onrender.com/es/docs/benchmarks/).
 
 ### Lo que esto significa para tu aplicación
 
